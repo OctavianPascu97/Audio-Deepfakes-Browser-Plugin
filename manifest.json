@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Audio ONNX Processor",
+  "version": "1.1",
+  "description": "Processes local audio files using an ONNX model",
+  "permissions": ["storage","offscreen"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["model.onnx", "ort-wasm-simd-threaded.wasm"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
